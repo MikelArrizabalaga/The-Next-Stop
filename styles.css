@@ -1093,8 +1093,8 @@ button {
     width:auto;
     height:2px
   }
-  .route-status .station-link:nth-child(odd) { top:20px }
-  .route-status .station-link:nth-child(even) { top:-18px; transform:translateX(-50%) }
+  .route-status .station-link:nth-child(odd) { top:8px }
+  .route-status .station-link:nth-child(even) { top:-24px; transform:translateX(-50%) }
   .route-status .station-link:nth-child(1) { transform:translateX(0) }
   .route-status .station-link:nth-child(5) { transform:translateX(-100%) }
   .route-status .station-link:nth-child(4) { transform:translateX(-50%) }
@@ -1346,8 +1346,8 @@ button {
     font-size:6px
   }
 }
-.route-status .station-link:nth-child(odd) { top:22px }
-.route-status .station-link:nth-child(even) { top:-22px; transform:translateX(-50%) }
+.route-status .station-link:nth-child(odd) { top:8px }
+.route-status .station-link:nth-child(even) { top:-30px; transform:translateX(-50%) }
 .route-status .station-link:nth-child(1) { transform:translateX(0) }
 .route-status .station-link:nth-child(5) { transform:translateX(0) }
 
