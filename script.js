@@ -4,8 +4,18 @@ const stationLinks = [...document.querySelectorAll('.station-link')];
 const routeStops = [...document.querySelectorAll('.route-stop')];
 const routeStatus = document.querySelector('.route-status');
 const routeCurrent = document.querySelector('.route-current');
-const stationNames = ['PARADA', 'TRAILER', 'NOTICIAS', 'PARANOID DELUSION'];
+const stationNames = ['PARADA', 'TRAILER', 'NOTICIAS', 'PARANOID DELUSION', 'COMING SOON'];
 let activeIndex = 0;
+let omenTimer = null;
+
+function armOmen(index) {
+  window.clearTimeout(omenTimer);
+  const omen = document.querySelector('#station-06 .omen-layout');
+  if (!omen) return;
+  omen.classList.remove('is-awake');
+  if (index !== 4) return;
+  omenTimer = window.setTimeout(() => omen.classList.add('is-awake'), 5000);
+}
 
 function goToStation(index, instant = false) {
   const target = railcars[Math.max(0, Math.min(index, railcars.length - 1))];
@@ -34,6 +44,7 @@ railcars.forEach((car) => stationObserver.observe(car));
 // El indicador sigue siempre al vagón que ocupa el centro de la ventana.
 stationObserver.disconnect();
 function syncStationFromScroll() {
+  const previousIndex = activeIndex;
   const center = railTrack.scrollTop + railTrack.clientHeight * 0.5;
   let nextIndex = 0;
   let accumulated = 0;
@@ -49,6 +60,7 @@ function syncStationFromScroll() {
   });
   routeStatus.style.setProperty('--route-progress', `${(activeIndex / (railcars.length - 1)) * 100}%`);
   routeCurrent.innerHTML = `ESTACIÓN 0${activeIndex + 1} <i>—</i> ${stationNames[activeIndex]}`;
+  if (activeIndex !== previousIndex) armOmen(activeIndex);
 }
 railTrack.addEventListener('scroll', syncStationFromScroll, { passive: true });
 syncStationFromScroll();

@@ -13,6 +13,11 @@
   src:url('assets/fonts/Another_Typewriter.ttf') format('truetype');
   font-display:swap
 }
+@font-face {
+  font-family:HorrorType;
+  src:url('assets/fonts/HorrorType.TTF') format('truetype');
+  font-display:swap
+}
 :root {
   --mist:#d9dce2;
   --lav:#a7a1b0;
@@ -237,7 +242,8 @@ button {
 .route-status .station-link:nth-child(1) { left:0; transform:translateX(0) }
 .route-status .station-link:nth-child(2) { left:33.333%; transform:translateX(-50%) }
 .route-status .station-link:nth-child(3) { left:66.666%; transform:translateX(-50%) }
-.route-status .station-link:nth-child(4) { right:0; transform:translateX(0) }
+.route-status .station-link:nth-child(4) { left:75%; transform:translateX(-50%) }
+.route-status .station-link:nth-child(5) { right:0; transform:translateX(0) }
 .route-status .station-link,
 .route-status .station-link span {
   color:#e3dfe3
@@ -1071,7 +1077,9 @@ button {
     height:20px;
     position:absolute;
     border:0;
-    font-size:7px
+    font-size:6px;
+    letter-spacing:.02em;
+    white-space:nowrap
   }
   .route-status .station-link.is-active:after {
     top:auto;
@@ -1081,6 +1089,8 @@ button {
     width:auto;
     height:2px
   }
+  .route-status .station-link:nth-child(4) { transform:translateX(-50%) }
+  .route-status .station-link:nth-child(5) { transform:translateX(-100%) }
   .route-current {
     font-size:7px
   }
@@ -1327,6 +1337,84 @@ button {
   .footer a {
     font-size:6px
   }
+}
+
+@media(max-width:760px) {
+  .omen-monster {
+    width:min(360px,88vw);
+    max-height:72%
+  }
+}
+
+/* Última parada: teaser de la criatura */
+.car-omen {
+  background:#030303;
+  color:#f1edf0;
+}
+.omen-layout {
+  min-height:inherit;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+  background:radial-gradient(circle at 50% 46%,#17131a 0,#070609 34%,#000 72%);
+}
+.omen-kicker {
+  position:absolute;
+  top:clamp(28px,6vh,74px);
+  left:clamp(24px,6vw,96px);
+  margin:0;
+  color:#807681;
+  font:10px var(--mono);
+  letter-spacing:.18em
+}
+.omen-copy {
+  position:relative;
+  z-index:2;
+  text-align:center;
+  text-shadow:0 0 18px #e7d7df55
+}
+.omen-copy h2 {
+  margin:0;
+  color:#e9e3e7;
+  font:clamp(48px,8vw,120px)/.85 HorrorType,Impact,sans-serif;
+  letter-spacing:.06em
+}
+.omen-copy p {
+  margin:14px 0 0;
+  color:#c75b68;
+  font:clamp(24px,3vw,44px) HorrorType,Impact,sans-serif;
+  letter-spacing:.16em
+}
+.omen-monster {
+  position:absolute;
+  z-index:3;
+  width:min(480px,58vw);
+  max-height:78%;
+  object-fit:contain;
+  opacity:0;
+  transform:scale(.72);
+  filter:contrast(1.25) brightness(.78) drop-shadow(0 0 22px #c75b6899);
+  transition:opacity .25s ease,transform .45s cubic-bezier(.17,.84,.34,1)
+}
+.omen-layout.is-awake .omen-monster {
+  opacity:1;
+  transform:scale(1)
+}
+.omen-layout.is-awake .omen-copy {
+  opacity:.14;
+  transform:scale(.96);
+  transition:opacity .15s,transform .15s
+}
+.omen-hint {
+  position:absolute;
+  bottom:28px;
+  margin:0;
+  color:#665f69;
+  font:9px var(--mono);
+  letter-spacing:.16em
+}
+@media(prefers-reduced-motion:reduce) {
+  .omen-monster { transition:none }
 }
 @media(prefers-reduced-motion:reduce) {
   *,*::before,*::after {
