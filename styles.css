@@ -148,7 +148,7 @@ button {
   display:none
 }
 .route-status {
-  height:94px;
+  height:108px;
   padding:12px clamp(20px,5vw,78px) 10px;
   display:flex;
   flex-direction:column;
@@ -211,7 +211,8 @@ button {
   text-align:center;
   line-height:1.2;
   font-weight:700;
-  white-space:nowrap
+  white-space:nowrap;
+  letter-spacing:.2em
 }
 .route-current i {
   color:var(--route-accent);
@@ -222,7 +223,7 @@ button {
   left:clamp(20px,5vw,78px);
   right:clamp(20px,5vw,78px);
   bottom:0;
-  height:24px;
+  height:46px;
   z-index:4;
   opacity:1;
   visibility:visible;
@@ -1056,7 +1057,7 @@ button {
     background:#eee8dc
   }
   .route-status {
-    height:88px;
+    height:102px;
     padding:10px 16px 9px;
     gap:6px
   }
@@ -1066,7 +1067,7 @@ button {
     left:12px;
     right:12px;
     bottom:0;
-    height:22px;
+    height:42px;
     padding:0;
     background:transparent;
     border:0;
@@ -1074,7 +1075,7 @@ button {
     gap:0
   }
   .route-status .station-link {
-    height:20px;
+    height:18px;
     position:absolute;
     border:0;
     font-size:6px;
@@ -1089,16 +1090,20 @@ button {
     width:auto;
     height:2px
   }
+  .route-status .station-link:nth-child(odd) { top:24px }
+  .route-status .station-link:nth-child(even) { top:0; transform:translateX(-50%) }
+  .route-status .station-link:nth-child(1) { transform:translateX(0) }
+  .route-status .station-link:nth-child(5) { transform:translateX(-100%) }
   .route-status .station-link:nth-child(4) { transform:translateX(-50%) }
   .route-status .station-link:nth-child(5) { transform:translateX(-100%) }
   .route-current {
     font-size:7px
   }
   .rail-track,.railcar {
-    min-height:calc(100svh - 148px)
+    min-height:calc(100svh - 162px)
   }
   .rail-track {
-    height:calc(100svh - 148px)
+    height:calc(100svh - 162px)
   }
   .car-inner {
     min-height:calc(100svh - 148px);
@@ -1338,6 +1343,10 @@ button {
     font-size:6px
   }
 }
+.route-status .station-link:nth-child(odd) { top:24px }
+.route-status .station-link:nth-child(even) { top:0; transform:translateX(-50%) }
+.route-status .station-link:nth-child(1) { transform:translateX(0) }
+.route-status .station-link:nth-child(5) { transform:translateX(0) }
 
 @media(max-width:760px) {
   .omen-monster {
@@ -1730,11 +1739,11 @@ button {
     height:44px
   }
   .route-status {
-    height:94px;
+    height:108px;
     padding:12px clamp(28px,5vw,86px) 10px
   }
   .rail-track,.railcar,.car-inner {
-    min-height:calc(100svh - 184px)
+    min-height:calc(100svh - 198px)
   }
   .rail-track {
     height:calc(100svh - 132px)
