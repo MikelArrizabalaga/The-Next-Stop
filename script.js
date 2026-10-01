@@ -5,7 +5,7 @@ const routeStops = [...document.querySelectorAll('.route-stop')];
 const routeStatus = document.querySelector('.route-status');
 const routeCurrent = document.querySelector('.route-current');
 const stationNames = ['PARADA', 'TRAILER', 'NOTICIAS', 'PARANOID DELUSION', 'COMING SOON'];
-let activeIndex = 0;
+let activeIndex = -1;
 let omenTimer = null;
 
 function armOmen(index) {
