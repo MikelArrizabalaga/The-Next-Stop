@@ -1395,6 +1395,8 @@ button {
   visibility:hidden;
   transform:scale(.72);
   filter:contrast(1.25) brightness(.78) drop-shadow(0 0 22px #c75b6899);
+  -webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 72%,transparent 100%);
+  mask-image:linear-gradient(to bottom,#000 0%,#000 72%,transparent 100%);
   transition:opacity .25s ease,transform .45s cubic-bezier(.17,.84,.34,1)
 }
 .omen-layout.is-awake .omen-monster {
