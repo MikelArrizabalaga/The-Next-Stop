@@ -7,14 +7,19 @@ const routeCurrent = document.querySelector('.route-current');
 const stationNames = ['PARADA', 'TRAILER', 'NOTICIAS', 'PARANOID DELUSION', 'COMING SOON'];
 let activeIndex = -1;
 let omenTimer = null;
+let omenHideTimer = null;
 
 function armOmen(index) {
   window.clearTimeout(omenTimer);
+  window.clearTimeout(omenHideTimer);
   const omen = document.querySelector('#station-06 .omen-layout');
   if (!omen) return;
   omen.classList.remove('is-awake');
   if (index !== 4) return;
-  omenTimer = window.setTimeout(() => omen.classList.add('is-awake'), 5000);
+  omenTimer = window.setTimeout(() => {
+    omen.classList.add('is-awake');
+    omenHideTimer = window.setTimeout(() => omen.classList.remove('is-awake'), 2400);
+  }, 5000);
 }
 
 function goToStation(index, instant = false) {
