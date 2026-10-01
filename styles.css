@@ -1341,8 +1341,8 @@ button {
 
 @media(max-width:760px) {
   .omen-monster {
-    width:min(360px,88vw);
-    max-height:72%
+    width:min(680px,145vw);
+    max-height:88%
   }
 }
 
@@ -1388,8 +1388,8 @@ button {
 .omen-monster {
   position:absolute;
   z-index:3;
-  width:min(480px,58vw);
-  max-height:78%;
+  width:min(900px,90vw);
+  max-height:88%;
   object-fit:contain;
   opacity:0;
   visibility:hidden;
@@ -1400,7 +1400,8 @@ button {
 .omen-layout.is-awake .omen-monster {
   opacity:1;
   visibility:visible;
-  transform:scale(1)
+  transform:scale(1.04);
+  animation:omen-reveal .55s steps(2,end) both
 }
 .omen-layout.is-awake .omen-copy {
   opacity:.14;
@@ -1414,6 +1415,11 @@ button {
   color:#665f69;
   font:9px var(--mono);
   letter-spacing:.16em
+}
+@keyframes omen-reveal {
+  0% { filter:contrast(2) brightness(2) saturate(0) drop-shadow(0 0 40px #fff); }
+  45% { filter:contrast(1.8) brightness(.65) saturate(1.8) drop-shadow(0 0 28px #c75b68); }
+  100% { filter:contrast(1.35) brightness(.82) saturate(1.1) drop-shadow(0 0 24px #c75b68aa); }
 }
 @media(prefers-reduced-motion:reduce) {
   .omen-monster { transition:none }
