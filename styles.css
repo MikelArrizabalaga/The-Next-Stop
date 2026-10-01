@@ -1392,12 +1392,14 @@ button {
   max-height:78%;
   object-fit:contain;
   opacity:0;
+  visibility:hidden;
   transform:scale(.72);
   filter:contrast(1.25) brightness(.78) drop-shadow(0 0 22px #c75b6899);
   transition:opacity .25s ease,transform .45s cubic-bezier(.17,.84,.34,1)
 }
 .omen-layout.is-awake .omen-monster {
   opacity:1;
+  visibility:visible;
   transform:scale(1)
 }
 .omen-layout.is-awake .omen-copy {
